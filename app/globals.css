@@ -1,0 +1,108 @@
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --text: #1c211d;
+  --muted: #5f6b62;
+  --border: #dfe4df;
+  --accent: #1f7a4d;
+  --accent-text: #ffffff;
+  --warn-bg: #fff4e0;
+  --warn-text: #7a4b00;
+  --danger: #b3261e;
+  --bubble-me: #d9f7d0;
+  --bubble-them: #ffffff;
+  --chat-bg: #ece7df;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121512;
+    --surface: #1b1f1c;
+    --text: #e6ebe7;
+    --muted: #9aa69d;
+    --border: #2c332e;
+    --accent: #3fb47a;
+    --accent-text: #0c1a12;
+    --warn-bg: #3a2c12;
+    --warn-text: #f3cf8a;
+    --danger: #ff8a80;
+    --bubble-me: #1f4d33;
+    --bubble-them: #242a26;
+    --chat-bg: #161a17;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.5rem; margin: 8px 0 4px; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+a { color: var(--accent); }
+
+.topbar {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.topbar nav { display: flex; gap: 16px; }
+.topbar a { text-decoration: none; font-weight: 500; }
+.brand { font-weight: 700; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; margin: 16px 0;
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.notice { background: var(--warn-bg); color: var(--warn-text); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.error { color: var(--danger); }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); font-weight: 600; }
+
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 0.8rem;
+  border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+}
+.badge.red { color: var(--danger); border-color: var(--danger); }
+.badge.green { color: var(--accent); border-color: var(--accent); }
+
+form.inline { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; max-width: 100%;
+}
+button {
+  background: var(--accent); color: var(--accent-text); border: 0; border-radius: 6px;
+  padding: 6px 12px; cursor: pointer; font-weight: 500;
+}
+button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+.handoff { border-top: 1px solid var(--border); padding: 12px 0; }
+.handoff:first-of-type { border-top: 0; padding-top: 0; }
+.transcript { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--border); }
+.transcript p { margin: 4px 0; white-space: pre-wrap; }
+
+/* Simulador */
+.chat { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+@media (max-width: 760px) { .chat { grid-template-columns: 1fr; } }
+.chat-window {
+  background: var(--chat-bg); border-radius: 10px; padding: 12px; min-height: 420px;
+  display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 65vh;
+}
+.bubble {
+  max-width: 80%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap;
+  background: var(--bubble-them); border: 1px solid var(--border);
+}
+.bubble.me { align-self: flex-end; background: var(--bubble-me); }
+.bubble.notice-bubble { align-self: center; max-width: 95%; font-size: 0.9rem; background: var(--warn-bg); color: var(--warn-text); border: 0; }
+.composer { display: flex; gap: 8px; margin-top: 8px; }
+.composer input { flex: 1; }
+.contacts button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
